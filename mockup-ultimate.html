@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لمسة - Ultimate Mockup Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #667eea;
+      --bg-2: #764ba2;
+      --accent: #f97316;
+      --frame: #1a1a1a;
+      --shadow: rgba(0, 0, 0, 0.4);
+      --text: #ffffff;
+      --bg-style: gradient; /* gradient, solid, image, minimal */
+      --bg-image: url('');
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-style) == gradient ? linear-gradient(135deg, var(--bg-1), var(--bg-2)) :
+                  var(--bg-style) == solid ? var(--bg-1) :
+                  var(--bg-style) == image ? ' url(' + var(--bg-image) + ') center/cover' :
+                  #f8fafc;
+      min-height: 100vh;
+      padding: 30px 15px;
+      color: var(--text);
+      transition: background 0.3s ease;
+    }
+
+    /* If using minimal bg, add subtle pattern */
+    body.minimal {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    /* Controls */
+    .controls {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 50px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .controls h3 {
+      margin-bottom: 20px;
+      border-bottom: 2px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .control-group {
+      background: rgba(0,0,0,0.1);
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .control-group h4 {
+      margin-bottom: 15px;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .control-item {
+      margin-bottom: 15px;
+    }
+
+    .control-item label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .control-item input[type="color"] {
+      width: 100%;
+      height: 45px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 3px;
+    }
+
+    .control-item input[type="text"],
+    .control-item select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .control-item input[type="text"]:focus,
+    .control-item select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Device Checkboxes */
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .device-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.1);
+      padding: 12px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .device-checkbox:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .device-checkbox input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .device-checkbox span {
+      font-weight: 500;
+    }
+
+    /* Laptop Model Selector */
+    .laptop-models {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+
+    .laptop-models.active {
+      display: block;
+    }
+
+    /* Mockup Container */
+    .mockup-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 70px;
+      flex-wrap: wrap;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .device-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .device-wrapper:hover {
+      transform: translateY(-15px);
+    }
+
+    .device-wrapper.hidden {
+      display: none;
+    }
+
+    /* Device Label */
+    .device-label {
+      color: var(--text);
+      margin-top: 15px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    /* Device Common */
+    .device {
+      position: relative;
+      background: var(--frame);
+      box-shadow: 0 50px 100px var(--shadow);
+      border-radius: inherit;
+    }
+
+    .screen {
+      background: white;
+      border-radius: inherit;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      pointer-events: none;
+    }
+
+    /* Annotations */
+    .annotations {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .annotation {
+      position: absolute;
+      background: var(--accent);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transform: translateY(5px);
+    }
+
+    .annotation::before {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--accent);
+    }
+
+    .device-wrapper:hover .annotation {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== DEVICE TYPES ===== */
+
+    /* Desktop Monitor */
+    .desktop {
+      width: 1100px;
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .desktop .screen {
+      aspect-ratio: 16/9;
+      border-radius: 3px;
+    }
+
+    .desktop-stand {
+      width: 100px;
+      height: 35px;
+      background: var(--frame);
+      margin: -4px auto 0;
+      clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+      position: relative;
+    }
+
+    .desktop-stand::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      height: 12px;
+      background: #222;
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* Laptop - MacBook Pro */
+    .laptop-macbook-pro {
+      width: 900px;
+      border-radius: 12px 12px 0 0;
+      padding: 8px 8px 0 8px;
+      background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+    }
+
+    .laptop-macbook-pro .screen {
+      aspect-ratio: 16/10;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .laptop-macbook-pro .base {
+      background: linear-gradient(180deg, #c0c0c0 0%, #a0a0a0 50%, #808080 100%);
+      height: 12px;
+      margin-top: -4px;
+      border-radius: 0 0 12px 12px;
+      position: relative;
+    }
+
+    .laptop-macbook-pro .base::before {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 4px;
+      background: #606060;
+      border-radius: 2px;
+    }
+
+    /* Laptop - MacBook Air (Silver) */
+    .laptop-macbook-air {
+      width: 850px;
+      border-radius: 10px 10px 0 0;
+      padding: 6px 6px 0 6px;
+      background: linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 100%);
+    }
+
+    .laptop-macbook-air .screen {
+      aspect-ratio: 16/10;
+      border-radius: 3px 3px 0 0;
+    }
+
+    .laptop-macbook-air .base {
+      background: linear-gradient(180deg, #f0f0f0 0%, #d8d8d8 50%, #c0c0c0 100%);
+      height: 10px;
+      margin-top: -3px;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Laptop - Dell XPS */
+    .laptop-dell-xps {
+      width: 880px;
+      border-radius: 8px;
+      padding: 5px;
+      background: #1a1a1a;
+    }
+
+    .laptop-dell-xps .screen {
+      aspect-ratio: 16/10;
+      border-radius: 4px;
+    }
+
+    .laptop-dell-xps .base {
+      background: #222;
+      height: 14px;
+      margin-top: -2px;
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* Tablet - iPad Pro */
+    .tablet-ipad {
+      width: 540px;
+      border-radius: 12px;
+      padding: 12px;
+      background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    }
+
+    .tablet-ipad .screen {
+      aspect-ratio: 4/3;
+      border-radius: 6px;
+    }
+
+    .tablet-ipad .camera {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 8px;
+      height: 8px;
+      background: #444;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    /* Tablet - Samsung Galaxy Tab */
+    .tablet-samsung {
+      width: 500px;
+      border-radius: 16px;
+      padding: 10px;
+      background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+    }
+
+    .tablet-samsung .screen {
+      aspect-ratio: 4/3;
+      border-radius: 8px;
+    }
+
+    /* Phone - iPhone 14 Pro */
+    .phone-iphone14 {
+      width: 260px;
+      border-radius: 45px;
+      padding: 12px;
+      background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    }
+
+    .phone-iphone14 .screen {
+      aspect-ratio: 9/19.5;
+      border-radius: 33px;
+      position: relative;
+    }
+
+    .phone-iphone14 .dynamic-island {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 28px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .phone-iphone14 .btn {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 2px;
+    }
+
+    /* Phone - Samsung Galaxy S23 */
+    .phone-samsung {
+      width: 250px;
+      border-radius: 30px;
+      padding: 10px;
+      background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    }
+
+    .phone-samsung .screen {
+      aspect-ratio: 9/19;
+      border-radius: 22px;
+    }
+
+    .phone-samsung .camera {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 6px;
+      background: #333;
+      border-radius: 3px;
+      z-index: 10;
+    }
+
+    /* Phone - Google Pixel */
+    .phone-pixel {
+      width: 255px;
+      border-radius: 20px;
+      padding: 8px;
+      background: linear-gradient(135deg, #3a3a3a 0%, #1a1a1a 100%);
+    }
+
+    .phone-pixel .screen {
+      aspect-ratio: 9/19;
+      border-radius: 14px;
+    }
+
+    /* Smartwatch - Apple Watch */
+    .watch-apple {
+      width: 180px;
+      border-radius: 30px;
+      padding: 8px;
+      background: #1a1a1a;
+    }
+
+    .watch-apple .screen {
+      aspect-ratio: 1/1.2;
+      border-radius: 24px;
+    }
+
+    .watch-apple .crown {
+      position: absolute;
+      right: -8px;
+      top: 40%;
+      width: 5px;
+      height: 25px;
+      background: linear-gradient(180deg, #666 0%, #333 100%);
+      border-radius: 3px;
+    }
+
+    .watch-apple .digital-crown {
+      position: absolute;
+      left: -8px;
+      top: 40%;
+      width: 5px;
+      height: 25px;
+      background: linear-gradient(180deg, #666 0%, #333 100%);
+      border-radius: 3px;
+    }
+
+    /* Smartwatch - Samsung Galaxy Watch */
+    .watch-samsung {
+      width: 200px;
+      border-radius: 25px;
+      padding: 12px;
+      background: #1a1a1a;
+    }
+
+    .watch-samsung .screen {
+      aspect-ratio: 1/1.3;
+      border-radius: 16px;
+    }
+
+    .watch-samsung .bezel {
+      border: 3px solid #333;
+      border-radius: 16px;
+      height: 100%;
+    }
+
+    /* Export Button */
+    .export-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 18px 35px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .export-btn:hover {
+      background: #ea580c;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    /* Stats */
+    .stats {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(0,0,0,0.85);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      max-width: 280px;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stats h4 {
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .stats ul {
+      list-style: none;
+      line-height: 1.9;
+    }
+
+    .stats code {
+      background: rgba(255,255,255,0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+
+    /* Background Style Preview */
+    .bg-preview {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .bg-option {
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: rgba(255,255,255,0.2);
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .bg-option:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .bg-option.active {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 1400px) {
+      .mockup-container {
+        gap: 50px;
+      }
+      .desktop { width: 90vw; max-width: 1100px; }
+      .laptop-macbook-pro { width: 90vw; max-width: 900px; }
+      .laptop-macbook-air { width: 90vw; max-width: 850px; }
+      .laptop-dell-xps { width: 90vw; max-width: 880px; }
+      .tablet-ipad { width: 70vw; max-width: 540px; }
+      .tablet-samsung { width: 65vw; max-width: 500px; }
+    }
+
+    @media (max-width: 768px) {
+      .mockup-container {
+        flex-direction: column;
+        gap: 35px;
+      }
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+      .device-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header h1 {
+        font-size: 1.8rem;
+      }
+      .export-btn, .stats {
+        position: static;
+        margin: 20px auto;
+        max-width: 100%;
+      }
+      body {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>لمسة E-Commerce Store</h1>
+    <p>Ultimate Website Mockup Generator 📱💻⌚</p>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <h3>🎨 Background Style</h3>
+    <div class="bg-preview">
+      <div class="bg-option active" data-style="gradient">Gradient (Purple)</div>
+      <div class="bg-option" data-style="minimal">Minimal (Light)</div>
+      <div class="bg-option" data-style="solid">Solid Rose Gold</div>
+      <div class="bg-option" data-style="image">Custom Image</div>
+    </div>
+
+    <div class="control-grid" style="margin-top: 25px;">
+      <div class="control-group">
+        <h4>🎨 Colors</h4>
+        <div class="control-item">
+          <label>Gradient Color 1</label>
+          <input type="color" id="bg1" value="#667eea">
+        </div>
+        <div class="control-item">
+          <label>Gradient Color 2</label>
+          <input type="color" id="bg2" value="#764ba2">
+        </div>
+        <div class="control-item">
+          <label>Accent Color</label>
+          <input type="color" id="accent" value="#f97316">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h4>🌐 Website</h4>
+        <div class="control-item">
+          <label>URL</label>
+          <input type="text" id="url" value="http://localhost:5173" placeholder="http://localhost:5173">
+        </div>
+        <div class="control-item">
+          <label>Custom Background Image URL</label>
+          <input type="text" id="bgImage" placeholder="https://example.com/background.jpg">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h4>💻 Desktop & Laptop</h4>
+        <div class="control-item">
+          <label>Laptop Model</label>
+          <select id="laptopModel">
+            <option value="macbook-pro" selected>MacBook Pro</option>
+            <option value="macbook-air">MacBook Air</option>
+            <option value="dell-xps">Dell XPS</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h4>📱 Devices to Show</h4>
+        <div class="device-grid">
+          <label class="device-checkbox">
+            <input type="checkbox" id="showDesktop" checked>
+            <span>📺 Desktop</span>
+          </label>
+          <label class="device-checkbox">
+            <input type="checkbox" id="showLaptop" checked>
+            <span>💻 Laptop</span>
+          </label>
+          <label class="device-checkbox">
+            <input type="checkbox" id="showTablet" checked>
+            <span>📱 Tablet</span>
+          </label>
+          <label class="device-checkbox">
+            <input type="checkbox" id="showPhone" checked>
+            <span>📱 Phone</span>
+          </label>
+          <label class="device-checkbox">
+            <input type="checkbox" id="showWatch">
+            <span>⌚ Smartwatch</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 25px;">📍 Annotations (Hover to Reveal)</h3>
+    <div class="control-grid">
+      <div class="control-group">
+        <h4>Desktop / Laptop</h4>
+        <div class="control-item">
+          <label>Annotation 1</label>
+          <input type="text" class="ann-input" data-target="desktop-ann1 laptop-ann1" value="Hero Section">
+        </div>
+        <div class="control-item">
+          <label>Annotation 2</label>
+          <input type="text" class="ann-input" data-target="desktop-ann2 laptop-ann2" value="Product Grid">
+        </div>
+      </div>
+      <div class="control-group">
+        <h4>Tablet / Phone</h4>
+        <div class="control-item">
+          <label>Annotation 1</label>
+          <input type="text" class="ann-input" data-target="tablet-ann1 phone-ann1" value="Navigation">
+        </div>
+        <div class="control-item">
+          <label>Annotation 2</label>
+          <input type="text" class="ann-input" data-target="tablet-ann2 phone-ann2" value="Products">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mockup Container -->
+  <div class="mockup-container">
+    <!-- Desktop -->
+    <div class="device-wrapper" id="desktopWrapper">
+      <div class="device desktop">
+        <div class="screen">
+          <iframe src="http://localhost:5173" title="Desktop"></iframe>
+          <div class="annotations">
+            <div class="annotation" id="desktop-ann1" style="top: 20%; left: 10%;">Hero Section</div>
+            <div class="annotation" id="desktop-ann2" style="top: 40%; left: 70%;">Product Grid</div>
+          </div>
+        </div>
+      </div>
+      <div class="desktop-stand"></div>
+      <p class="device-label">📺 Desktop (16:9)</p>
+    </div>
+
+    <!-- Laptop (Dynamic Model) -->
+    <div class="device-wrapper" id="laptopWrapper">
+      <div class="device laptop-macbook-pro" id="laptop">
+        <div class="screen">
+          <iframe src="http://localhost:5173" title="Laptop"></iframe>
+          <div class="annotations">
+            <div class="annotation" id="laptop-ann1" style="top: 20%; left: 10%;">Hero Section</div>
+            <div class="annotation" id="laptop-ann2" style="top: 40%; left: 70%;">Product Grid</div>
+          </div>
+        </div>
+      </div>
+      <div class="base" id="laptopBase"></div>
+      <p class="device-label" id="laptopLabel">💻 MacBook Pro</p>
+    </div>
+
+    <!-- Tablet (Dynamic Model) -->
+    <div class="device-wrapper" id="tabletWrapper">
+      <div class="device tablet-ipad" id="tablet">
+        <div class="screen">
+          <div class="camera"></div>
+          <iframe src="http://localhost:5173" title="Tablet"></iframe>
+          <div class="annotations">
+            <div class="annotation" id="tablet-ann1" style="top: 15%; left: 5%;">Menu</div>
+            <div class="annotation" id="tablet-ann2" style="top: 35%; left: 60%;">Products</div>
+          </div>
+        </div>
+      </div>
+      <p class="device-label" id="tabletLabel">📱 iPad Pro</p>
+    </div>
+
+    <!-- Phone (Dynamic Model) -->
+    <div class="device-wrapper" id="phoneWrapper">
+      <div class="device phone-iphone14" id="phone">
+        <div class="dynamic-island"></div>
+        <div class="screen">
+          <iframe src="http://localhost:5173" title="Phone"></iframe>
+          <div class="annotations">
+            <div class="annotation" id="phone-ann1" style="top: 25%; left: 5%;">Cart</div>
+            <div class="annotation" id="phone-ann2" style="top: 60%; left: 10%;">CTA</div>
+          </div>
+        </div>
+        <div class="btn"></div>
+      </div>
+      <p class="device-label" id="phoneLabel">📱 iPhone 14 Pro</p>
+    </div>
+
+    <!-- Smartwatch -->
+    <div class="device-wrapper hidden" id="watchWrapper">
+      <div class="device watch-apple">
+        <div class="crown"></div>
+        <div class="digital-crown"></div>
+        <div class="screen">
+          <iframe src="http://localhost:5173" title="Smartwatch"></iframe>
+          <div class="annotations">
+            <div class="annotation" style="top: 30%; left: 50%; transform: translateX(-50%);">Watch App</div>
+          </div>
+        </div>
+      </div>
+      <p class="device-label">⌚ Apple Watch</p>
+    </div>
+  </div>
+
+  <!-- Export Button -->
+  <button class="export-btn" onclick="showExportTips()">
+    📸 Export for Freepik
+  </button>
+
+  <!-- Stats Panel -->
+  <div class="stats">
+    <h4>📊 Mockup Stats</h4>
+    <ul>
+      <li>Devices: <code id="deviceCount">5</code></li>
+      <li>Resolution: <code id="resolution">Variable</code></li>
+      <li>Background: <code id="bgStyle">Gradient</code></li>
+      <li>Export as: PNG (min 2000px)</li>
+      <li>Style: Professional</li>
+    </ul>
+  </div>
+
+  <script>
+    // Device Models Config
+    const laptopModels = {
+      'macbook-pro': {
+        class: 'laptop-macbook-pro',
+        label: '💻 MacBook Pro',
+        base: 'laptop-base',
+        screen: '16:10',
+        width: 900
+      },
+      'macbook-air': {
+        class: 'laptop-macbook-air',
+        label: '💻 MacBook Air',
+        base: '',
+        screen: '16:10',
+        width: 850
+      },
+      'dell-xps': {
+        class: 'laptop-dell-xps',
+        label: '💻 Dell XPS',
+        base: 'laptop-dell-xps-base',
+        screen: '16:10',
+        width: 880
+      }
+    };
+
+    const tabletModels = {
+      'ipad': {
+        class: 'tablet-ipad',
+        label: '📱 iPad Pro',
+        screen: '4:3'
+      },
+      'samsung': {
+        class: 'tablet-samsung',
+        label: '📱 Samsung Tab',
+        screen: '4:3'
+      }
+    };
+
+    const phoneModels = {
+      'iphone14': {
+        class: 'phone-iphone14',
+        label: '📱 iPhone 14 Pro',
+        screen: '9:19.5'
+      },
+      'samsung-s23': {
+        class: 'phone-samsung',
+        label: '📱 Galaxy S23',
+        screen: '9:19'
+      },
+      'pixel': {
+        class: 'phone-pixel',
+        label: '📱 Pixel 7',
+        screen: '9:19'
+      }
+    };
+
+    // Current selections
+    let currentBackground = 'gradient';
+    let currentLaptop = 'macbook-pro';
+    let currentTablet = 'ipad';
+    let currentPhone = 'iphone14';
+
+    // Update all colors
+    function updateColors() {
+      const bg1 = document.getElementById('bg1').value;
+      const bg2 = document.getElementById('bg2').value;
+      const accent = document.getElementById('accent').value;
+
+      document.documentElement.style.setProperty('--bg-1', bg1);
+      document.documentElement.style.setProperty('--bg-2', bg2);
+      document.documentElement.style.setProperty('--accent', accent);
+    }
+
+    // Update URL
+    function updateURL() {
+      const url = document.getElementById('url').value || 'http://localhost:5173';
+      document.querySelectorAll('iframe').forEach(iframe => {
+        iframe.src = url;
+      });
+    }
+
+    // Update background style
+    function updateBackground(style) {
+      currentBackground = style;
+      document.body.className = style === 'minimal' ? 'minimal' : '';
+      updateBackgroundStyle();
+    }
+
+    function updateBackgroundStyle() {
+      const style = currentBackground;
+      const bgImage = document.getElementById('bgImage').value;
+
+      if (style === 'gradient') {
+        document.body.style.background = `linear-gradient(135deg, var(--bg-1), var(--bg-2))`;
+        document.documentElement.style.setProperty('--bg-style', 'gradient');
+      } else if (style === 'solid') {
+        document.body.style.background = 'var(--bg-1)';
+        document.documentElement.style.setProperty('--bg-style', 'solid');
+      } else if (style === 'image') {
+        const imgUrl = bgImage || 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920';
+        document.body.style.background = `url('${imgUrl}') center/cover`;
+        document.documentElement.style.setProperty('--bg-style', 'image');
+        document.documentElement.style.setProperty('--bg-image', imgUrl);
+      } else if (style === 'minimal') {
+        document.body.style.background = 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)';
+        document.documentElement.style.setProperty('--bg-style', 'minimal');
+      }
+
+      updateStats();
+    }
+
+    // Toggle devices
+    function toggleDevice(id, checkboxId) {
+      const wrapper = document.getElementById(id);
+      const checkbox = document.getElementById(checkboxId);
+      checkbox.addEventListener('change', function() {
+        wrapper.classList.toggle('hidden', !this.checked);
+        updateStats();
+      });
+    }
+
+    // Update annotations
+    document.querySelectorAll('.ann-input').forEach(input => {
+      input.addEventListener('input', function() {
+        const targets = this.dataset.target.split(' ');
+        targets.forEach(targetId => {
+          const el = document.getElementById(targetId);
+          if (el) el.textContent = this.value || 'Annotation';
+        });
+      });
+    });
+
+    // Update laptop model
+    document.getElementById('laptopModel').addEventListener('change', function() {
+      const laptop = laptopModels[this.value];
+      const laptopEl = document.getElementById('laptop');
+      const baseEl = document.getElementById('laptopBase');
+      const labelEl = document.getElementById('laptopLabel');
+
+      laptopEl.className = `device ${laptop.class}`;
+      if (laptop.base && baseEl) {
+        baseEl.className = laptop.base;
+        baseEl.style.display = 'block';
+      } else if (baseEl) {
+        baseEl.style.display = 'none';
+      }
+      if (labelEl) labelEl.textContent = laptop.label;
+      currentLaptop = this.value;
+    });
+
+    // Event Listeners
+    document.getElementById('bg1').addEventListener('input', updateColors);
+    document.getElementById('bg2').addEventListener('input', updateColors);
+    document.getElementById('accent').addEventListener('input', updateColors);
+    document.getElementById('url').addEventListener('input', updateURL);
+    document.getElementById('bgImage').addEventListener('input', () => {
+      if (currentBackground === 'image') updateBackground('image');
+    });
+
+    // Background style buttons
+    document.querySelectorAll('.bg-option').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.bg-option').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        updateBackground(this.dataset.style);
+      });
+    });
+
+    // Device toggles
+    toggleDevice('desktopWrapper', 'showDesktop');
+    toggleDevice('laptopWrapper', 'showLaptop');
+    toggleDevice('tabletWrapper', 'showTablet');
+    toggleDevice('phoneWrapper', 'showPhone');
+    toggleDevice('watchWrapper', 'showWatch');
+
+    // Tablet and phone model switching (for future extensibility)
+    // Currently using default models
+
+    // Update stats
+    function updateStats() {
+      const visibleDevices = document.querySelectorAll('.device-wrapper:not(.hidden)').length;
+      document.getElementById('deviceCount').textContent = visibleDevices;
+
+      const bgNames = {
+        'gradient': 'Gradient',
+        'minimal': 'Minimal Light',
+        'solid': 'Solid Color',
+        'image': 'Custom Image'
+      };
+      document.getElementById('bgStyle').textContent = bgNames[currentBackground] || 'Custom';
+    }
+
+    // Export tips
+    function showExportTips() {
+      alert('🚀 EXPORT GUIDE FOR FREEPIK\n\n' +
+            '1️⃣ SCALE UP (Important!)\n' +
+            '   - Zoom browser to 150%\n' +
+            '   - Maximize window\n' +
+            '   - Use device toolbar → custom resolution → 2560×1440\n\n' +
+            '2️⃣ CAPTURE\n' +
+            '   - Chrome: F12 → Ctrl+Shift+P → "screenshot"\n' +
+            '   - Firefox: Right-click → Take Screenshot\n' +
+            '   - Extension: "Full Page Screen Capture"\n\n' +
+            '3️⃣ CROP & EDIT\n' +
+            '   - Use Photoshop/GIMP/Figma\n' +
+            '   - Crop to device frame\n' +
+            '   - Adjust contrast/brightness\n' +
+            '   - Add subtle vignette\n\n' +
+            '4️⃣ EXPORT SETTINGS\n' +
+            '   - Format: PNG (not JPG)\n' +
+            '   - Quality: Maximum\n' +
+            '   - Minimum width: 2000px\n' +
+            '   - Color profile: sRGB\n\n' +
+            '5️⃣ UPLOAD TO FREEPIK\n' +
+            '   - Title: لمسة E-Commerce Mockup\n' +
+            '   - Tags: ecommerce, website, arabic, rtl, jewelry\n' +
+            '   - Category: Web Design\n\n' +
+            'Tips for more devices → Add more device types below!');
+    }
+
+    // Auto-refresh iframes
+    setTimeout(() => {
+      document.querySelectorAll('iframe').forEach(iframe => {
+        iframe.src = iframe.src;
+      });
+    }, 1500);
+
+    // Update background image live
+    document.getElementById('bgImage').addEventListener('change', function() {
+      if (currentBackground === 'image') updateBackground('image');
+    });
+
+    // Initial stats
+    updateStats();
+
+    // Resize handler
+    window.addEventListener('resize', updateStats);
+  </script>
+</body>
+</html>

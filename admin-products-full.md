@@ -1,0 +1,86 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - complementary [ref=e5]:
+      - link "مسؤول Infinity" [ref=e7] [cursor=pointer]:
+        - /url: /admin
+      - navigation [ref=e8]:
+        - link "📊 لوحة التحكم" [ref=e9] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=e10]: 📊
+          - text: لوحة التحكم
+        - link "📦 المنتجات" [ref=e11] [cursor=pointer]:
+          - /url: /admin/products
+          - generic [ref=e12]: 📦
+          - text: المنتجات
+        - link "📋 الطلبات" [ref=e13] [cursor=pointer]:
+          - /url: /admin/orders
+          - generic [ref=e14]: 📋
+          - text: الطلبات
+        - link "👥 المستخدمين" [ref=e15] [cursor=pointer]:
+          - /url: /admin/users
+          - generic [ref=e16]: 👥
+          - text: المستخدمين
+    - generic [ref=e17]:
+      - generic [ref=e19]:
+        - heading "المنتجات" [level=1] [ref=e20]
+        - generic [ref=e21]:
+          - link "عرض الموقع" [ref=e22] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e23]:
+            - generic [ref=e24]: A
+            - generic [ref=e25]: Admin User
+          - button "تسجيل الخروج" [ref=e26]
+      - main [ref=e27]:
+        - generic [ref=e28]:
+          - generic [ref=e29]:
+            - heading "المنتجات" [level=2] [ref=e30]
+            - link "+ إضافة منتج" [ref=e31] [cursor=pointer]:
+              - /url: /admin/products/new
+          - table [ref=e59]:
+            - rowgroup [ref=e60]:
+              - row "المنتج الفئة السعر المخزون الحالة إجراءات" [ref=e61]:
+                - columnheader "المنتج" [ref=e62]
+                - columnheader "الفئة" [ref=e63]
+                - columnheader "السعر" [ref=e64]
+                - columnheader "المخزون" [ref=e65]
+                - columnheader "الحالة" [ref=e66]
+                - columnheader "إجراءات" [ref=e67]
+            - rowgroup [ref=e68]:
+              - row "????? ????? ????? ????? ????? ????? ca02b5 necklaces 2500 ج.م2500 ج.م 50 متوفر ✏️ 🗑️" [ref=e69]:
+                - cell "????? ????? ????? ????? ????? ????? ca02b5" [ref=e70]:
+                  - generic [ref=e71]:
+                    - img "????? ????? ?????" [ref=e72]
+                    - generic [ref=e73]:
+                      - paragraph [ref=e74]: "????? ????? ?????"
+                      - paragraph [ref=e75]: ca02b5
+                - cell "necklaces" [ref=e76]
+                - cell "2500 ج.م2500 ج.م" [ref=e77]:
+                  - generic [ref=e78]:
+                    - generic [ref=e79]: 2500 ج.م
+                    - generic [ref=e80]: 2500 ج.م
+                - cell "50" [ref=e81]
+                - cell "متوفر" [ref=e82]
+                - cell "✏️ 🗑️" [ref=e83]:
+                  - generic [ref=e84]:
+                    - link "✏️" [ref=e85] [cursor=pointer]:
+                      - /url: /admin/products/69c575755444c6b4cfca02b5/edit
+                    - button "🗑️" [ref=e86]
+              - row "قلادة ذهبية فاخرة قلادة ذهبية فاخرة ca02a4 necklaces 2500 ج.م2500 ج.م 50 متوفر ✏️ 🗑️" [ref=e87]:
+                - cell "قلادة ذهبية فاخرة قلادة ذهبية فاخرة ca02a4" [ref=e88]:
+                  - generic [ref=e89]:
+                    - img "قلادة ذهبية فاخرة" [ref=e90]
+                    - generic [ref=e91]:
+                      - paragraph [ref=e92]: قلادة ذهبية فاخرة
+                      - paragraph [ref=e93]: ca02a4
+                - cell "necklaces" [ref=e94]
+                - cell "2500 ج.م2500 ج.م" [ref=e95]:
+                  - generic [ref=e96]:
+                    - generic [ref=e97]: 2500 ج.م
+                    - generic [ref=e98]: 2500 ج.م
+                - cell "50" [ref=e99]
+                - cell "متوفر" [ref=e100]
+                - cell "✏️ 🗑️" [ref=e101]:
+                  - generic [ref=e102]:
+                    - link "✏️" [ref=e103] [cursor=pointer]:
+                      - /url: /admin/products/69c574975444c6b4cfca02a4/edit
+                    - button "🗑️" [ref=e104]

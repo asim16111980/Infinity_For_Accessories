@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لمسة - Website Mockup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .mockup-title {
+      color: white;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .mockup-title h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .mockup-title p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .mockup-container {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1400px;
+    }
+
+    .device {
+      background: #1a1a1a;
+      border-radius: 30px;
+      padding: 15px;
+      box-shadow: 0 40px 60px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .device:hover {
+      transform: translateY(-10px);
+    }
+
+    /* Laptop Mockup */
+    .laptop {
+      width: 900px;
+      position: relative;
+    }
+
+    .laptop-screen {
+      background: white;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      position: relative;
+    }
+
+    .laptop-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      pointer-events: none;
+    }
+
+    .laptop-base {
+      background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+      height: 20px;
+      border-radius: 0 0 20px 20px;
+      margin-top: -5px;
+    }
+
+    .laptop-base::before {
+      content: '';
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 8px;
+      background: #333;
+      border-radius: 4px;
+    }
+
+    /* Phone Mockup */
+    .phone {
+      width: 280px;
+      position: relative;
+    }
+
+    .phone-frame {
+      background: #1a1a1a;
+      border-radius: 30px;
+      padding: 12px;
+      box-shadow: inset 0 0 0 2px #333;
+    }
+
+    .phone-screen {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 9/19;
+      position: relative;
+    }
+
+    .phone-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      pointer-events: none;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 25px;
+      background: #1a1a1a;
+      border-radius: 0 0 15px 15px;
+      z-index: 10;
+    }
+
+    .phone-btn {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 5px;
+      background: #666;
+      border-radius: 3px;
+    }
+
+    /* Tablet Mockup */
+    .tablet {
+      width: 500px;
+    }
+
+    .tablet-frame {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: inset 0 0 0 2px #444;
+    }
+
+    .tablet-screen {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+
+    .tablet-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      pointer-events: none;
+    }
+
+    .tablet-camera {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      width: 8px;
+      height: 8px;
+      background: #333;
+      border-radius: 50%;
+    }
+
+    .mockup-label {
+      text-align: center;
+      color: white;
+      margin-top: 15px;
+      font-size: 1rem;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 1200px) {
+      .mockup-container {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .laptop {
+        width: 90vw;
+        max-width: 900px;
+      }
+
+      .mockup-title h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-title">
+    <h1>لمسة E-Commerce Store</h1>
+    <p>Professional Website Design Mockup</p>
+  </div>
+
+  <div class="mockup-container">
+    <!-- Laptop Mockup -->
+    <div>
+      <div class="device laptop">
+        <div class="laptop-screen">
+          <iframe src="http://localhost:5173" title="Desktop View"></iframe>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+      <p class="mockup-label">Desktop View</p>
+    </div>
+
+    <!-- Phone Mockup -->
+    <div>
+      <div class="device phone">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <iframe src="http://localhost:5173" title="Mobile View"></iframe>
+          </div>
+          <div class="phone-btn"></div>
+        </div>
+      </div>
+      <p class="mockup-label">Mobile View</p>
+    </div>
+
+    <!-- Tablet Mockup -->
+    <div>
+      <div class="device tablet">
+        <div class="tablet-frame">
+          <div class="tablet-camera"></div>
+          <div class="tablet-screen">
+            <iframe src="http://localhost:5173" title="Tablet View"></iframe>
+          </div>
+        </div>
+      </div>
+      <p class="mockup-label">Tablet View</p>
+    </div>
+  </div>
+
+  <script>
+    // Optional: Add keyboard shortcuts or interactions
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.close();
+      }
+    });
+  </script>
+</body>
+</html>

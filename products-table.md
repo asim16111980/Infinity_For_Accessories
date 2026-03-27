@@ -1,0 +1,48 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - complementary [ref=e5]:
+      - link "مسؤول Infinity" [ref=e7] [cursor=pointer]:
+        - /url: /admin
+      - navigation [ref=e8]:
+        - link "📊 لوحة التحكم" [ref=e9] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=e10]: 📊
+          - text: لوحة التحكم
+        - link "📦 المنتجات" [ref=e11] [cursor=pointer]:
+          - /url: /admin/products
+          - generic [ref=e12]: 📦
+          - text: المنتجات
+        - link "📋 الطلبات" [ref=e13] [cursor=pointer]:
+          - /url: /admin/orders
+          - generic [ref=e14]: 📋
+          - text: الطلبات
+        - link "👥 المستخدمين" [ref=e15] [cursor=pointer]:
+          - /url: /admin/users
+          - generic [ref=e16]: 👥
+          - text: المستخدمين
+    - generic [ref=e17]:
+      - generic [ref=e19]:
+        - heading "المنتجات" [level=1] [ref=e20]
+        - generic [ref=e21]:
+          - link "عرض الموقع" [ref=e22] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e23]:
+            - generic [ref=e24]: A
+            - generic [ref=e25]: Admin User
+          - button "تسجيل الخروج" [ref=e26]
+      - main [ref=e27]:
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - heading "المنتجات" [level=2] [ref=e66]
+            - link "+ إضافة منتج" [ref=e67] [cursor=pointer]:
+              - /url: /admin/products/new
+          - table [ref=e70]:
+            - rowgroup [ref=e71]:
+              - row "المنتج الفئة السعر المخزون الحالة إجراءات" [ref=e72]:
+                - columnheader "المنتج" [ref=e73]
+                - columnheader "الفئة" [ref=e74]
+                - columnheader "السعر" [ref=e75]
+                - columnheader "المخزون" [ref=e76]
+                - columnheader "الحالة" [ref=e77]
+                - columnheader "إجراءات" [ref=e78]
+            - rowgroup

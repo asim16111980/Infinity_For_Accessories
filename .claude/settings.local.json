@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__playwright",
+      "Bash(npx playwright:*)",
+      "Bash(npm run:*)",
+      "Bash(dir:*)",
+      "Bash(npx ts-node:*)",
+      "Bash(curl:*)",
+      "Bash(find 'D:\\\\Web Development with Claude\\\\E Commerce\\\\infinity\\\\server' -name *b13865042* -type f)",
+      "Bash(python -m json.tool)",
+      "Bash(python -c \"import sys, json; data=json.load\\(sys.stdin\\); print\\(''''Count:'''', data[''''pagination''''][''''total'''']\\)\")",
+      "Bash(node check-products.js)",
+      "Bash(npm install:*)",
+      "Bash(node export-sample.js)"
+    ],
+    "deny": []
+  }
+}
