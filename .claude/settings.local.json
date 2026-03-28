@@ -13,7 +13,10 @@
       "Bash(node check-products.js)",
       "Bash(npm install:*)",
       "Bash(node export-sample.js)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(node:*)"
     ],
     "deny": []
   }

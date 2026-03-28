@@ -5,8 +5,8 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "nodemon src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
+    "build": "npm install --prefix server && npm run build --prefix server",
+    "start": "npm start --prefix server",
     "lint": "eslint src --ext .ts",
     "create-admin": "ts-node src/create-admin.ts"
   },
