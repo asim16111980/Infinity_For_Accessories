@@ -16,7 +16,16 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git push:*)",
-      "Bash(node:*)"
+      "Bash(node:*)",
+      "Bash(PORT=4000 MONGODB_URI=\"% Mongodb URI %\" npm start)",
+      "Bash(npm start:*)",
+      "Bash(rm -rf server/dist)",
+      "Bash(mkdir -p server/dist)",
+      "Bash(npm ci:*)",
+      "Bash(cd /d/Web Development with Claude/E Commerce/infinity/server)",
+      "Bash(rm -rf node_modules)",
+      "Bash(npx tsc:*)",
+      "Bash(npm list:*)"
     ],
     "deny": []
   }
