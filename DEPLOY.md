@@ -41,8 +41,8 @@ This guide covers deploying both frontend and backend for free.
 4. Configure:
    - **Name**: `infinity-backend`
    - **Environment**: `Node`
-   - **Build Command**: `npm install --prefix server && npm run build --prefix server`
-   - **Start Command**: `npm start --prefix server`
+   - **Build Command**: `cd server && npm ci && npm run build`
+   - **Start Command**: `cd server && npm start`
    - **Plan**: Free (512 MB RAM, sleeps after 15 min inactive)
 5. **Environment Variables** (add these):
 
